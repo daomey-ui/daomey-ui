@@ -1,0 +1,176 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry.json",
+  "name": "daomey-ui",
+  "homepage": "https://daomey-ui.com",
+  "items": [
+    {
+      "name": "daomey-i18n",
+      "type": "registry:lib",
+      "title": "i18n Utility",
+      "description": "Lightweight EN/FR translation utility and useTranslation hook used by all Daomey UI components.",
+      "files": [
+        {
+          "path": "registry/default/_lib/i18n.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "daomey-format-currency",
+      "type": "registry:lib",
+      "title": "Currency Formatter",
+      "description": "Format African currencies (XOF, GHS, NGN, KES, ZAR). XOF has no decimal places.",
+      "files": [
+        {
+          "path": "registry/default/_lib/formatCurrency.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "daomey-phone-codes",
+      "type": "registry:lib",
+      "title": "African Phone Country Codes",
+      "description": "Curated list of African country dial codes for phone number inputs.",
+      "files": [
+        {
+          "path": "registry/default/_lib/phoneCountryCodes.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "daomey-use-offline-status",
+      "type": "registry:lib",
+      "title": "useOfflineStatus Hook",
+      "description": "React hook that detects online/offline network status.",
+      "files": [
+        {
+          "path": "registry/default/_lib/useOfflineStatus.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "daomey-use-retry",
+      "type": "registry:lib",
+      "title": "useRetry Hook",
+      "description": "React hook for exponential backoff retry logic.",
+      "files": [
+        {
+          "path": "registry/default/_lib/useRetry.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "otp-input",
+      "type": "registry:component",
+      "title": "OTP Input",
+      "description": "A styled one-time password input field for SMS/phone verification flows. No backend adapter required.",
+      "dependencies": ["input-otp"],
+      "files": [
+        {
+          "path": "registry/default/otp-input/OtpInput.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "phone-auth-form",
+      "type": "registry:block",
+      "title": "Phone Auth Form",
+      "description": "Phone number + OTP authentication form for African SaaS. EN/FR bilingual. Backend-agnostic: pass any adapter implementing PhoneAuthAdapter.",
+      "registryDependencies": [
+        "daomey-i18n",
+        "daomey-phone-codes",
+        "otp-input"
+      ],
+      "dependencies": ["zod"],
+      "files": [
+        {
+          "path": "registry/default/phone-auth-form/PhoneAuthForm.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/default/phone-auth-form/adapter.types.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "phone-auth-form-supabase",
+      "type": "registry:lib",
+      "title": "Phone Auth — Supabase Adapter",
+      "description": "Supabase adapter for phone-auth-form. Implements PhoneAuthAdapter using Supabase Auth phone sign-in.",
+      "registryDependencies": ["phone-auth-form"],
+      "dependencies": ["@supabase/supabase-js"],
+      "files": [
+        {
+          "path": "registry/default/phone-auth-form-supabase/index.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "phone-auth-form-firebase",
+      "type": "registry:lib",
+      "title": "Phone Auth — Firebase Adapter",
+      "description": "Firebase adapter for phone-auth-form. Implements PhoneAuthAdapter using Firebase Auth phone sign-in.",
+      "registryDependencies": ["phone-auth-form"],
+      "dependencies": ["firebase"],
+      "files": [
+        {
+          "path": "registry/default/phone-auth-form-firebase/index.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "kyc-upload",
+      "type": "registry:block",
+      "title": "KYC Document Upload",
+      "description": "Document upload component for KYC verification flows. Handles file validation, upload progress, and error states. Pass a KycUploadAdapter for your backend.",
+      "registryDependencies": ["daomey-i18n"],
+      "dependencies": ["zod"],
+      "files": [
+        {
+          "path": "registry/default/kyc-upload/KycUpload.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/default/kyc-upload/adapter.types.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "kyc-upload-supabase",
+      "type": "registry:lib",
+      "title": "KYC Upload — Supabase Adapter",
+      "description": "Supabase Storage adapter for kyc-upload. Implements KycUploadAdapter.",
+      "registryDependencies": ["kyc-upload"],
+      "dependencies": ["@supabase/supabase-js"],
+      "files": [
+        {
+          "path": "registry/default/kyc-upload-supabase/index.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "kyc-upload-firebase",
+      "type": "registry:lib",
+      "title": "KYC Upload — Firebase Adapter",
+      "description": "Firebase Storage adapter for kyc-upload. Implements KycUploadAdapter.",
+      "registryDependencies": ["kyc-upload"],
+      "dependencies": ["firebase"],
+      "files": [
+        {
+          "path": "registry/default/kyc-upload-firebase/index.ts",
+          "type": "registry:lib"
+        }
+      ]
+    }
+  ]
+}
