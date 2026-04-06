@@ -27,6 +27,10 @@ dist/
 .DS_Store
 Thumbs.db
 
+# Lockfiles (regenerated on install — commit only pnpm-workspace.yaml)
+pnpm-lock.yaml
+apps/web/package-lock.json
+
 # Logs
 *.log
 npm-debug.log*
